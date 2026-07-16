@@ -1,57 +1,91 @@
-import { topics } from "@/app/data/topics";
+import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
+import { getWordPressTopics } from "@/lib/wordpress";
 
 export const metadata = {
   title: "TOPICS | Lino-select",
   description:
-    "Lino-selectからのお知らせ、韓国美容、セルフケアに関する特集をお届けします。",
+    "Lino-selectからのお知らせや、毎日のセルフケアに役立つ情報をお届けします。",
 };
 
-export default function TopicsPage() {
+export default async function TopicsPage() {
+  const topics = await getWordPressTopics();
+
   return (
-  <PageLayout>
-    <section className="px-8 py-24">
-      <div className="max-w-5xl mx-auto">
+    <PageLayout>
+      <section className="bg-[#F8F6F2] px-6 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <p className="font-semibold tracking-[0.25em] text-[#B89B5E]">
+            TOPICS
+          </p>
 
-        <p className="text-[#B89B5E] tracking-[0.25em] font-semibold">
-          TOPICS
-        </p>
+          <h1 className="mt-4 text-4xl font-light text-[#243556] md:text-6xl">
+            毎日を心地よくするヒント
+          </h1>
 
-        <h1 className="text-5xl font-light text-[#243556] mt-5">
-          お知らせ・特集
-        </h1>
+          <p className="mt-6 max-w-2xl leading-8 text-[#667085]">
+            Lino-selectからのお知らせや、商品、セルフケアに関する情報を
+            お届けします。
+          </p>
 
-        <div className="mt-12 space-y-6">
-          {topics.map((topic) => (
-            <article
-              key={topic.id}
-              className="bg-white rounded-[32px] p-8 shadow-sm border border-[#eee8dc]"
-            >
-              <div className="flex justify-between gap-6">
-                <div>
-                  <p className="text-sm text-[#B89B5E] font-semibold">
-                    {topic.category}
-                  </p>
+          {topics.length === 0 ? (
+            <div className="mt-12 rounded-[32px] bg-white p-10 text-[#667085]">
+              TOPICSは現在準備中です。
+            </div>
+          ) : (
+            <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+              {topics.map((topic) => (
+                <article
+                  key={topic.id}
+                  className="overflow-hidden rounded-[32px] bg-white shadow-sm"
+                >
+                  <Link href={`/topics/${topic.slug}`}>
+                    <div className="aspect-[4/3] overflow-hidden bg-[#F0ECE4]">
+                      <img
+                        src={topic.image}
+                        alt={topic.title}
+                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      />
+                    </div>
+                  </Link>
 
-                  <h2 className="text-2xl text-[#243556] mt-3">
-                    {topic.title}
-                  </h2>
+                  <div className="p-7">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-sm font-semibold text-[#B56F3B]">
+                        {topic.category}
+                      </span>
 
-                  <p className="mt-4 text-gray-600 leading-8">
-                    {topic.description}
-                  </p>
-                </div>
+                      <time className="text-sm text-[#8A8A8A]">
+                        {new Date(topic.date).toLocaleDateString("ja-JP")}
+                      </time>
+                    </div>
 
-                <p className="text-sm text-gray-400 whitespace-nowrap">
-                  {topic.date}
-                </p>
-              </div>
-            </article>
-          ))}
+                    <h2 className="mt-4 text-2xl font-semibold leading-snug text-[#243556]">
+                      <Link
+                        href={`/topics/${topic.slug}`}
+                        className="hover:text-[#B89B5E] transition"
+                      >
+                        {topic.title}
+                      </Link>
+                    </h2>
+
+                    <p className="mt-4 line-clamp-3 leading-7 text-[#667085]">
+                      {topic.description}
+                    </p>
+
+                    <Link
+                      href={`/topics/${topic.slug}`}
+                      className="mt-6 inline-block font-semibold text-[#B89B5E] transition hover:text-[#8C733E]"
+                    >
+                      詳しく見る →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
-
-      </div>
-    </section>
-</PageLayout>
+      </section>
+    </PageLayout>
   );
 }
