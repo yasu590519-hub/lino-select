@@ -27,7 +27,7 @@ export default function RelatedProducts({ products, currentId }: Props) {
 
       <div className="grid md:grid-cols-3 gap-8 mt-10">
         {relatedProducts.map((product) => (
-          <Link href={`/products/${product.id}`} key={product.id}>
+          <Link href={`/products/${product.slug}`} key={product.id}>
             <div className="bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition">
               <img
                 src={product.image}

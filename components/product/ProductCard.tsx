@@ -8,7 +8,7 @@ type ProductCardProps = {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={`/products/${product.id}`} className="block h-full">
+    <Link href={`/products/${product.slug}`} className="block h-full">
       <article className="h-full bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-[#eee8dc]">
         <img
           src={product.image}
