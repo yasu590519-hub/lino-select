@@ -7,7 +7,7 @@ type WordPressProductNode = {
   title: string;
   productInfo: {
     brand: string | null;
-    price: number | null;
+    price: number | string | null;
     category: string[] | null;
     catchCopy: string | null;
     description: string | null;
@@ -43,6 +43,26 @@ type ProductBySlugResponse = {
   }>;
 };
 
+function normalizePrice(
+  value: number | string | null | undefined
+): number {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  if (typeof value === "string") {
+    const normalizedValue = value
+      .replace(/[¥￥,\s]/g, "")
+      .trim();
+
+    const price = Number(normalizedValue);
+
+    return Number.isFinite(price) ? price : 0;
+  }
+
+  return 0;
+}
+
 function mapWordPressProduct(node: WordPressProductNode): Product {
   const info = node.productInfo;
 
@@ -50,7 +70,7 @@ function mapWordPressProduct(node: WordPressProductNode): Product {
     id: node.databaseId,
     slug: node.slug,
     name: node.title,
-    price: info?.price ?? 0,
+    price: normalizePrice(info?.price),
     category: info?.category?.[0] ?? "未分類",
     catch: info?.catchCopy ?? "",
     description: info?.description ?? "",

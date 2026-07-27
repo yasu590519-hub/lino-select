@@ -1,7 +1,10 @@
-import { CartProvider } from "@/context/CartContext";
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import Header from "@/components/layout/Header";
+import LinoAssistant from "@/components/ai/LinoAssistant";
+import { CartProvider } from "@/context/CartContext";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,8 +23,7 @@ export const metadata: Metadata = {
     "Lino-selectは、韓国で愛される美容アイテムを中心に、毎日のセルフケアを少し特別にする美容セレクトブランドです。",
   openGraph: {
     title: "Lino-select",
-    description:
-      "毎日に、少しだけ特別な美容時間を。",
+    description: "毎日に、少しだけ特別な美容時間を。",
     type: "website",
     locale: "ja_JP",
     siteName: "Lino-select",
@@ -34,13 +36,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="ja">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <CartProvider>
-          {children}
+          <Header />
+
+          <main>{children}</main>
+
+          <LinoAssistant />
         </CartProvider>
       </body>
     </html>

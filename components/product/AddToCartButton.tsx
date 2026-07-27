@@ -12,10 +12,11 @@ export default function AddToCartButton({ product }: Props) {
 
   return (
     <button
-      onClick={() => addToCart(product)}
-      className="bg-[#243556] text-white px-12 py-5 rounded-full hover:bg-[#1b2944] transition"
-    >
-      カートに追加
-    </button>
+  type="button"
+  onClick={() => addToCart(product)}
+  className="w-full rounded-full bg-[#243556] px-8 py-5 text-base font-semibold tracking-wide text-white transition hover:bg-[#1B2944] md:w-auto md:min-w-[280px]"
+>
+  カートに追加
+</button>
   );
 }

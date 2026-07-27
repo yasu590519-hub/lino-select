@@ -3,11 +3,11 @@ export type Product = {
   slug: string;
   name: string;
   price: number;
-  image: string;
   category: string;
   catch: string;
   description: string;
   story: string;
+  image: string;
   tags: string[];
   isFeatured: boolean;
 };
